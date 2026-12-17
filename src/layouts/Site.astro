@@ -1,0 +1,78 @@
+---
+import '../style.css';
+import { href, channels } from '../site';
+interface Props { title: string; description: string; section?: string }
+const { title, description, section } = Astro.props;
+const nav = ['Home','About','Projects','Journal','Lab','Contact'];
+const current = Astro.url.pathname.slice(href().length).split('/')[0] || 'home';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title === 'Home' ? 'Luis Bustamante — Infrastructure & Applied AI' : title + ' | Luis Bustamante'}</title>
+    <meta name="description" content={description}/>
+    <link rel="icon" href={href('mark.svg')}/>
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>}
+    <script is:inline>
+      const root = document.documentElement;
+      root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try { root.dataset.theme = localStorage.getItem('theme') || root.dataset.theme; } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap flex items-center">
+        <a class="brand flex items-center gap-3" href={href()}><img src={href('mark.svg')} alt="" width="36" height="31"/>Luis Bustamante</a>
+        <nav id="nav" aria-label="Main">
+          {nav.map(label => <a aria-current={current === label.toLowerCase() ? 'page' : undefined} href={href(label === 'Home' ? '' : label.toLowerCase()+'/')}>{label}</a>)}
+        </nav>
+        <button id="theme" aria-label="Dark mode">
+          <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">
+            <path class="moon" d="M21 14A9 9 0 0 1 10 3 9.1 9.1 0 1 0 21 14Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+          </svg>
+        </button>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Navigation menu">
+          <svg width="22" height="22" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 5h20M1 11h20M1 17h20"/></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap flex-1">
+      {section && <div class="intro"><div class="label">{section}</div><h1>{title}</h1><p>{description}</p></div>}
+      <slot/>
+    </main>
+    <footer class="wrap flex flex-wrap justify-between gap-6">
+      <span>© {new Date().getFullYear()} Luis Bustamante</span>
+      <div class="flex gap-5">{channels.map(c => <a href={c.url}>{c.label}</a>)}<a href={href('contact/')}>Contact</a></div>
+    </footer>
+    <script>
+      const theme = document.querySelector('#theme')!;
+      const page = document.documentElement;
+      const sync = () => theme.setAttribute('aria-pressed', String(page.dataset.theme === 'dark'));
+      sync();
+      theme.addEventListener('click', () => {
+        page.dataset.theme = page.dataset.theme === 'dark' ? 'light' : 'dark';
+        sync();
+        try { localStorage.setItem('theme', page.dataset.theme); } catch {}
+      });
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+      const nav = document.querySelector('#nav')!;
+      function toggle(open: boolean) {
+        menu.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('open', open);
+        if (open) nav.querySelector('a')?.focus();
+      }
+      menu.onclick = () => toggle(!nav.classList.contains('open'));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+          toggle(false);
+          menu.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
+

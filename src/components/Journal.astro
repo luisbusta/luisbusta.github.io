@@ -1,0 +1,9 @@
+---
+import { posts, href, formatDate } from '../site';
+const entries = (await posts()).slice(0, Astro.props.limit);
+---
+{entries.length ? entries.map(({id,data}) =>
+  <a class="entry block py-6" href={href('journal/'+id+'/')}>
+    <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+    <h3>{data.title}</h3><p>{data.summary}</p>
+  </a>) : <p>No entries published yet.</p>}

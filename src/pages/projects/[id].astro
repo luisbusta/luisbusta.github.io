@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import { projects, href } from '../../site';
+import Site from '../../layouts/Site.astro';
+import Arrow from '../../components/Arrow.astro';
+
+export async function getStaticPaths() {
+  return (await projects()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+---
+<Site title={data.title} description={data.summary} section="Project case study">
+  <article class="article">
+    <span class:list={['status',{active:data.status==='Active'}]}>{data.status}</span>
+    <Content/>
+    {data.links.map(link => <p><a href={link.url}>{link.label}</a></p>)}
+    <a class="link" href={href('projects/')}><Arrow direction="back"/> All projects</a>
+  </article>
+</Site>

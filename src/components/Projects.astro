@@ -1,0 +1,22 @@
+---
+import { projects, href } from '../site';
+import Arrow from './Arrow.astro';
+const items = (await projects()).filter(p => !Astro.props.featured || p.data.featured);
+---
+<div class="grid md:grid-cols-2 gap-5">
+  {items.map(({id,data}) => (
+    <a class="project" href={href('projects/'+id+'/')}>
+      <div class="flex items-center gap-4">
+        <svg class="logo" width="46" height="46" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+          {id === 'bustamante-street' ? <path d="M4 42V23l7-4v23zm10 0V12l8-5v35zm11 0V7l8 5v30zm11 0V19l7 4v19z"/> :
+           id === 'project-atlas' ? <path d="M1 41 23 4l23 37H35L23 21 11 41H1Zm15 0 7-12 7 12z"/> :
+           <path d="M3 14 24 3l21 11-21 11zm0 7 21 11 21-11v7L24 39 3 28z"/>}
+        </svg>
+        <h3>{data.title}</h3>
+        <span class="ml-auto"><Arrow direction="out"/></span>
+      </div>
+      <p>{data.summary}</p>
+      <span class:list={['status', {active:data.status==='Active'}]}>{data.status}</span>
+    </a>
+  ))}
+</div>

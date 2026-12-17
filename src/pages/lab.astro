@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+import { href } from '../site';
+---
+<Site section="Project Atlas" title="Engineering lab" description="I’m evaluating a former gaming workstation as the starting point for an AI and infrastructure lab.">
+  <article class="article">
+    <span class="status">Planning and hardware validation</span>
+    <h2>Hardware candidate</h2>
+    <p>AMD Threadripper workstation. Processor model, memory, GPU, and storage details are pending validation.</p>
+    <h2>Planned experiments</h2>
+    <ul>
+      <li>Compare virtualization and container options for a private cloud.</li>
+      <li>Benchmark local language models and evaluate hybrid inference.</li>
+      <li>Test how agents could use diagnostic tools under human supervision.</li>
+    </ul>
+    <h2>Lab record</h2>
+    <p>Architecture diagrams, software configuration, and benchmark results are pending.</p>
+    <a href={href('projects/project-atlas/')}>Read the Project Atlas case study</a>
+  </article>
+</Site>

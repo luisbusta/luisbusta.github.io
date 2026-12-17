@@ -1,0 +1,65 @@
+---
+const range = (n:number) => Array.from({length:n}, (_,i)=>i);
+---
+<svg class="stack" viewBox="0 0 500 430" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r=".8" fill="currentColor" stroke="none" opacity=".38"/>
+    </pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0v4" stroke-width="2"/>
+    </pattern>
+    <g id="plate">
+      <path d="M-168 0 0 84 168 0v12L0 96l-168-84Z" fill="var(--tint)"/>
+      <path d="M0 84 168 0v12L0 96Z" fill="url(#hatch)"/>
+      <path d="M-168 0 0-84 168 0 0 84Z" fill="var(--surface)"/>
+      <path d="M-154 0 0-77 154 0 0 77Z" opacity=".75"/>
+      {range(4).map(i=><path d={`M${-152+i*6} ${11+i*3}v4`} stroke-width="3"/>)}
+    </g>
+    <g id="grid" opacity=".48" stroke-width=".75">
+      {range(21).map(i => <path d={`M${-140+i*7} ${-i*3.5}l140 70M${-140+i*7} ${i*3.5}l140-70`}/>)}
+    </g>
+    <g id="trace">
+      {range(7).map(i => <g transform={`translate(${i*9} ${i*4.5})`}>
+        <path d={`M-63 0l-25 12.5v${6+i*2}l-15 7.5`}/>
+        <circle cx="-103" cy={26+i*2} r="2" fill="currentColor"/>
+      </g>)}
+    </g>
+  </defs>
+  <rect x="8" y="14" width="484" height="402" fill="url(#dots)" stroke="none"/>
+  <g transform="translate(250 210)">
+    <g opacity=".55" stroke-dasharray="4 5">
+      {[-1,1].map(s=><g transform={`scale(${s} 1)`}>
+        <path d="M-168-155V144M-217-119 52 15M-217 5 65 146M-217 116 80-32"/>
+      </g>)}
+      <path d="M0-200v402"/>
+    </g>
+    {[-1,1].map(s=><g transform={`scale(${s} 1)`}>
+      <path d="M-210-118h12m-6-6v12M-210 110h12m-6-6v12M-174-144h12m-6-6v12"/>
+    </g>)}
+    <g transform="translate(0 94)">
+      <use href="#plate"/><use href="#grid"/>
+      <path d="M-140 0 0 70 140 0 0-70Z" fill="currentColor" opacity=".13"/>
+    </g>
+    <g transform="translate(0 4)">
+      <use href="#plate"/>
+      <use href="#trace"/><use href="#trace" transform="scale(-1 1)"/>
+      <use href="#trace" transform="scale(1 -1)"/><use href="#trace" transform="scale(-1 -1)"/>
+      <path d="M-68 0 0-34 68 0 0 34Z" fill="var(--tint)"/>
+    </g>
+    <g transform="translate(0 -86)">
+      <use href="#plate"/>
+      <path d="M-154 0 0-77 154 0 0 77Z" fill="var(--tint)"/>
+      <use href="#grid"/>
+      {range(5).map(i=>range(5).map(j=>
+        <g transform={`translate(${(i-j)*21} ${(i+j-4)*10.5})`}>
+          <path d="M-19-17 0-7.5 19-17V0L0 9.5-19 0Z" fill="var(--tint)"/>
+          <path d="M0-7.5 19-17V0L0 9.5Z" fill="currentColor" opacity=".85"/>
+          <path d="M-19-17 0-26.5 19-17 0-7.5Z" fill="var(--surface)"/>
+        </g>))}
+    </g>
+    <path d="M0 10v185M-84-32V137M84-32V137" stroke-dasharray="3 5" opacity=".6"/>
+    {[-86,4,94].map(y=><circle cx="168" cy={y} r="3" fill="currentColor"/>)}
+  </g>
+</svg>
+

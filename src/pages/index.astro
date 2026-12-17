@@ -1,0 +1,30 @@
+---
+import Site from '../layouts/Site.astro';
+import Stack from '../components/Stack.astro';
+import Projects from '../components/Projects.astro';
+import Journal from '../components/Journal.astro';
+import Arrow from '../components/Arrow.astro';
+import { href } from '../site';
+---
+<Site title="Home" description="Luis Bustamante’s projects and engineering journal on enterprise infrastructure, automation and applied artificial intelligence.">
+  <section class="hero">
+    <div>
+      <div class="label">Infrastructure &amp; Applied AI</div>
+      <h1>Luis Bustamante</h1>
+      <p>I work in enterprise infrastructure and explore applied AI through independent projects in automation, systems engineering, and research.</p>
+      <div class="flex items-center gap-7 mt-8">
+        <a class="primary" href="#projects">View projects <Arrow direction="down"/></a>
+        <a class="link" href={href('about/')}>About me <Arrow/></a>
+      </div>
+    </div>
+    <Stack/>
+  </section>
+  <section class="block-section" id="projects">
+    <div class="section-title"><h2>Featured projects</h2><a class="link" href={href('projects/')}>All projects <Arrow/></a></div>
+    <Projects featured/>
+  </section>
+  <section class="block-section">
+    <div class="section-title"><h2>Engineering journal</h2><a class="link" href={href('journal/')}>Journal <Arrow/></a></div>
+    <Journal limit={3}/>
+  </section>
+</Site>

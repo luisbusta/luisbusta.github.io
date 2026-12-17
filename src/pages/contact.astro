@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import { channels } from '../site';
+---
+<Site title="Contact" section="Luis Bustamante" description="For conversations about enterprise infrastructure, applied AI, and independent engineering projects.">
+  <div class="article">
+    {channels.length ? channels.map(c => <p><a href={c.url}>{c.label}</a></p>) :
+      <p>Contact details pending. GitHub and LinkedIn profiles will appear here once confirmed.</p>}
+  </div>
+</Site>
