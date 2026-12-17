@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 · Source-based deployments
+
+- Made `main` the default branch and kept `master` as the previous static release.
+- Added automatic checks for pushes and pull requests to `main` and manual GitHub Pages deployments.
+
 ## 2026-12-17 · GitHub Pages
 
 - Added the confirmed GitHub profile and refreshed the About page.

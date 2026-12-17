@@ -23,19 +23,13 @@ Open the local URL printed by Astro, normally http://localhost:4321/. Stop with 
 
 ## GitHub Pages
 
-The [Astro source](https://github.com/luisbusta/luisbusta.github.io/tree/main) is on `main`. Clone it with `git clone --branch main https://github.com/luisbusta/luisbusta.github.io.git`. GitHub Pages serves [the live site](https://luisbusta.github.io/) from `master`. Changes to that branch can publish immediately. Keep drafts and private notes out of the deployment.
+The default branch, `main`, contains the Astro source. The `master` branch preserves the previous static release. GitHub Pages uses GitHub Actions. Only `main` can deploy to the `github-pages` environment.
 
-For each approved release, run `pnpm check`, set `$env:SITE_URL = 'https://luisbusta.github.io'` in PowerShell, and run `pnpm build`. Preview the output. In a separate checkout of the latest master, replace the published files with the contents of `dist/` including `.nojekyll` and the font licenses. Review the diff, commit and push without forcing. Verify the live URL and assets. Do not restore the former CNAME.
+Pushes and pull requests to `main` run the type check and production build automatically. Publication is manual.
 
-The manual Actions workflow is reserved for a future switch to source-based deployments. It requires the Astro source and workflow on the default branch and GitHub Actions selected under Settings → Pages.
+1. Review the changes, including any new files under `public/`. Run `pnpm check`, `pnpm build` and `pnpm preview` locally.
+2. Push the reviewed changes to `main` and confirm that the build passed.
+3. When approved, open [Publish portfolio to GitHub Pages](https://github.com/luisbusta/luisbusta.github.io/actions/workflows/pages.yml). Choose **Run workflow**, select `main`, then confirm **Run workflow**. The CLI equivalent is `gh workflow run pages.yml --ref main`.
+4. Verify the deployment job and [live site](https://luisbusta.github.io/). To roll back a change, revert it on `main`, review the build and run the workflow again.
 
-The workflow obtains the origin and base path from Pages. To test a project subdirectory locally in PowerShell, run the following in a separate terminal.
-
-```powershell
-$env:SITE_URL = 'https://example.org'
-$env:BASE_PATH = '/sample/'
-pnpm build
-pnpm preview
-```
-
-Open the preview URL with `/sample/` appended. Close that terminal to discard the temporary environment settings.
+The workflow builds for the root of https://luisbusta.github.io and uploads only `dist/`. Keep the former custom domain out of the configuration.
