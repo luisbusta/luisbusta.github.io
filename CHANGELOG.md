@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 · About page portrait
+
+- Added a responsive portrait to the About page.
+
 ## 2026-12-17 · Source-based deployments
 
 - Made `main` the default branch and kept `master` as the previous static release.

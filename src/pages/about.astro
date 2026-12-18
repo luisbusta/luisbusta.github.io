@@ -1,16 +1,61 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/luis-bustamante.png';
 import Site from '../layouts/Site.astro';
 import { href } from '../site';
+
+const description = 'I work in enterprise IT infrastructure. Lately, I’ve been experimenting with AI to see what I can build and which parts of my own routine I can improve.';
 ---
-<Site title="About me" section="Luis Bustamante" description="I work in enterprise IT infrastructure. Lately, I’ve been experimenting with AI to see what I can build and which parts of my own routine I can improve.">
-  <article class="article">
-    <h2>Infrastructure experience</h2>
-    <p>I got my start in IT over a decade ago, setting up computer labs and working the help desk. From there, I moved into endpoint management and virtual desktops. Today I manage a VMware Horizon environment and the enterprise infrastructure that supports it.</p>
-    <p>My work spans vSphere, vSAN, NSX, Avi, vDefend, Aria Operations, Dell VxRail, iDRAC, and NVIDIA licensing.</p>
-    <h2>How I learn</h2>
-    <p>I learn best when I can ask why and then try it myself. I like to tinker with things, figure out how they work, and see if I can make them work better.</p>
-    <h2>What I’m exploring</h2>
-    <p>I use <a href={href('projects/bustamante-street/')}>Bustamante Street</a> to help me make my own investment decisions. It’s where I experiment with AI-assisted financial research, multi-agent collaboration, and new ways to analyze companies and market information.</p>
-    <p>With <a href={href('projects/project-atlas/')}>Project Atlas</a>, I want to turn my old gaming PC into a home lab where I can run AI models locally, build software, experiment with automation, and develop the infrastructure to support future projects.</p>
-  </article>
+<Site title="About me" description={description}>
+  <div class="about">
+    <div class="intro">
+      <div class="label">Luis Bustamante</div>
+      <h1>About me</h1>
+      <p>{description}</p>
+    </div>
+    <Image
+      class="portrait"
+      src={portrait}
+      alt="Luis Bustamante smiling by the rocky coast"
+      widths={[360, 540, 720, 1086]}
+      sizes="(max-width: 767px) 90vw, (max-width: 960px) 29vw, min(28vw, 365px)"
+      format="webp"
+      quality={85}
+      loading="eager"
+    />
+    <article class="article">
+      <h2>Infrastructure experience</h2>
+      <p>I got my start in IT over a decade ago, setting up computer labs and working the help desk. From there, I moved into endpoint management and virtual desktops. Today I manage a VMware Horizon environment and the enterprise infrastructure that supports it.</p>
+      <p>My work spans vSphere, vSAN, NSX, Avi, vDefend, Aria Operations, Dell VxRail, iDRAC, and NVIDIA licensing.</p>
+      <h2>How I learn</h2>
+      <p>I learn best when I can ask why and then try it myself. I like to tinker with things, figure out how they work, and see if I can make them work better.</p>
+      <h2>What I’m exploring</h2>
+      <p>I use <a href={href('projects/bustamante-street/')}>Bustamante Street</a> to help me make my own investment decisions. It’s where I experiment with AI-assisted financial research, multi-agent collaboration, and new ways to analyze companies and market information.</p>
+      <p>With <a href={href('projects/project-atlas/')}>Project Atlas</a>, I want to turn my old gaming PC into a home lab where I can run AI models locally, build software, experiment with automation, and develop the infrastructure to support future projects.</p>
+    </article>
+  </div>
 </Site>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 32%;
+    column-gap: 6%;
+    margin-top: 76px;
+  }
+  .intro { margin: 0; }
+  .portrait {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 100%;
+    border-radius: 12px;
+  }
+  @media (max-width: 767px) {
+    .about { display: block; margin-top: 48px; }
+    .portrait {
+      margin-top: 28px;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+  }
+</style>
