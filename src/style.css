@@ -83,6 +83,9 @@ p, .article li { color: var(--text); }
 .intro p { max-width: 710px; }
 .article { max-width: 720px; font-size: 18px; overflow-wrap: anywhere; }
 .article h2 { font-size: 32px; margin: 42px 0 16px; }
+.article blockquote { margin-block: 28px; padding-left: 20px; border-left: 3px solid var(--accent); }
+.article blockquote p { color: var(--ink); font: italic 1.25rem/1.5 'Source Serif 4 Variable', Georgia, serif; }
+.entry h3 { margin: 6px 0; }
 .article :is(p,ul,ol,pre,h3) { margin-block: 18px; }
 .article ul,.article ol { list-style: revert; padding-left: 24px; }
 .article pre { padding: 18px; overflow: auto; }

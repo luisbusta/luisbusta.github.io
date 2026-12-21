@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · First journal entry
+
+- Added the first engineering journal entry, “Why I’m Building This Portfolio.”
+
 ## 2026-12-17 · About page portrait
 
 - Added a responsive portrait to the About page.
