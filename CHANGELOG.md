@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 · Bustamante Street
+
+- Expanded the case study with the AI Ecosystem map story and a desktop and mobile screenshot gallery.
+- Added the Bustamante Street logo to the case study and project cards.
+
 ## 2026-12-21 · First journal entry
 
 - Added the first engineering journal entry, “Why I’m Building This Portfolio.”

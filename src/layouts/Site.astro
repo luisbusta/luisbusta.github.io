@@ -41,7 +41,13 @@ const current = Astro.url.pathname.slice(href().length).split('/')[0] || 'home';
       </div>
     </header>
     <main id="main" class="wrap flex-1">
-      {section && <div class="intro"><div class="label">{section}</div><h1>{title}</h1><p>{description}</p></div>}
+      {section && <div class="intro">
+        <div class="label">{section}</div>
+        <h1 class:list={{'flex flex-wrap items-center gap-x-5 gap-y-3': Astro.slots.has('mark')}}>
+          <slot name="mark"/>{title}
+        </h1>
+        <p>{description}</p>
+      </div>}
       <slot/>
     </main>
     <footer class="wrap flex flex-wrap justify-between gap-6">

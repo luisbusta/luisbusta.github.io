@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254">
+  <path fill="#fafafa" fill-rule="evenodd" d="M117 201h397c153 0 247 76 247 183 0 97-73 165-200 194 151 21 229 92 229 194 0 136-107 228-280 228H117v-13c65-4 90-34 90-93V307c0-61-26-89-90-93Zm253 56v320h71c94 0 153-68 153-190 0-108-55-172-152-172h-43c-23 0-29 11-29 42Zm0 334v348c0 31 9 46 35 46h52c100 0 161-81 161-208 0-121-59-186-165-186Z"/>
+  <path fill="none" stroke="#9eb3ca" stroke-width="16" stroke-linejoin="round" d="M911 690c-8-57 63-154 116-186 51-31 89 4 54 54M911 690c37-52 118-109 181-128 54-16 84 10 60 50-24 38-87 70-159 82"/>
+  <g fill="none" stroke="#fafafa" stroke-linecap="round">
+    <path stroke-width="5" d="M856 682c-9-24-28-44-60-51m70 47c-2-29-11-53-29-69"/>
+    <path stroke-width="12" d="M927 767c-9 22-14 42-28 58m88-31c-9 20-13 36-6 52"/>
+  </g>
+  <g fill="#fafafa">
+    <circle cx="796" cy="631" r="12"/><circle cx="837" cy="609" r="12"/>
+    <circle cx="871" cy="705" r="34"/>
+    <path d="M900 708c10-23 40-40 72-39 57 1 107 34 122 88-21 31-67 47-102 46-43-1-82-37-92-95Z"/>
+  </g>
+  <defs>
+    <path id="abdomen" d="M903 707c10-24 43-39 70-38 53 1 104 32 113 86-22 28-63 36-94 34-41-2-80-35-89-82Z"/>
+    <clipPath id="belly"><use href="#abdomen"/></clipPath>
+  </defs>
+  <use href="#abdomen" fill="#cfab76"/>
+  <path fill="#182836" clip-path="url(#belly)" d="m980 688 20 1-40 89-17-7Zm53 3 18 7-40 93-20-2Z"/>
+  <circle cx="913.5" cy="913" r="93" fill="#9eb3ca"/>
+</svg>

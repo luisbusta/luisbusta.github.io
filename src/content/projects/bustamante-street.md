@@ -6,26 +6,36 @@ featured: true
 order: 1
 ---
 
-## The research problem
+## How it started
 
-Market information changes constantly. When several agents contribute to an investigation, how can a person tell what each one contributed and where the evidence ends?
+I was already researching companies on my own when I started experimenting with AI. My first few questions were pretty simple.
 
-My goal with Bustamante Street is to give each part of the research process a clear purpose while keeping a person responsible for evaluating the work.
+*Should I sell? Should I hold on to it?*
 
-## How the system is organized
+Then I started wondering how much of the research itself AI could help me with. I could get through earnings reports faster and review far more charts in the time it used to take me to look at a handful.
 
-The system combines specialized operational roles with shared research workflows. I think about the work in three parts.
+Before long, I was just as curious about how to connect AI to the tools I used as I was about the companies I was researching.
 
-- **Market intelligence** brings new information into the research process.
-- **Research workflows** organize how specialized agents investigate a question and contribute to an analysis.
-- **Portfolio monitoring** keeps ongoing observations distinct from an individual investigation.
+## Building Bustamante Street
 
-A dedicated research website provides a place to work with the research. Governance connects these parts by defining the responsibilities of agents and the role of human review.
+I organized the work around specialized AI agents that follow market developments, research companies, and help me monitor my portfolio. I make the investment decisions.
 
-## A question for human review
+For a while, we presented everything in chat. That worked fine until I wanted to compare a new earnings report with a chart in one conversation and assumptions we’d discussed in another.
 
-If two agents reach the same conclusion, did they find independent evidence or rely on the same source? That distinction matters when weighing their work. It’s one reason I’m interested in research methodology as much as agent coordination.
+That’s what led me to build a private research website with ChatGPT Sites. I still use chat to explore ideas, but now I can pull up a company’s latest results, compare its share price with three valuation scenarios, and revisit the assumptions behind each one.
 
-## Current scope
+Once I had all that research in one place, I wanted to see how the companies I was following fit together. AI was a good place to start.
 
-The roles, research workflows, market intelligence, monitoring, and research website are part of the active system. This public account covers the design. Implementation tools and evaluation results are not documented here.
+## Making sense of the AI industry
+
+I built the **AI Ecosystem** map to understand which companies are involved in AI development and how they depend on one another. It shows how power providers, chipmakers, and cloud providers connect to the companies building AI models and applications.
+
+Seeing those relationships laid out helps me follow how the industry is evolving and explain it to others. As an investor, I want to know which companies stand to benefit as demand for AI grows and how much of that growth is already reflected in their stock prices.
+
+## What I’ve learned
+
+Building Bustamante Street taught me how to connect AI to external tools, automate recurring research, and present the results in a way I could actually use.
+
+It’s also made me more particular about checking the work. When a conclusion surprises me, I want to see which parts came from the company’s financial reports and which depended on assumptions about the future.
+
+I went in wondering whether I should sell a stock and somehow ended up building my own AI-assisted research desk.
