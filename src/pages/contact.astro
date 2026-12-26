@@ -1,10 +1,15 @@
 ---
 import Site from '../layouts/Site.astro';
 import { channels } from '../site';
+const email = 'iamluisbustamante@gmail.com';
+const contactLinks = [
+  { label: 'Email', url: `mailto:${email}` },
+  { label: 'LinkedIn', url: 'https://linkedin.com/in/iamluisbustamante' },
+  ...channels,
+];
 ---
-<Site title="Contact" section="Luis Bustamante" description="For conversations about enterprise infrastructure, applied AI, and independent engineering projects.">
+<Site title="Contact" section="Luis Bustamante" description="Have a question or just want to say hi? I’d love to hear from you.">
   <div class="article">
-    {channels.length ? channels.map(c => <p><a href={c.url}>{c.label}</a></p>) :
-      <p>Contact details pending. GitHub and LinkedIn profiles will appear here once confirmed.</p>}
+    {contactLinks.map(c => <p><a href={c.url}>{c.label}</a></p>)}
   </div>
 </Site>

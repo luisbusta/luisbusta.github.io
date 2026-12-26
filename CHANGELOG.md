@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 · Contact page
+
+- Added Email and LinkedIn links alongside GitHub and updated the greeting.
+
 ## 2026-12-25 · Christmas journal entry
 
 - Added “When the Sun Dances” with five photos from Phil Hardberger Park.
