@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 · Christmas journal entry
+
+- Added “When the Sun Dances” with five photos from Phil Hardberger Park.
+
 ## 2026-12-23 · Bustamante Street
 
 - Expanded the case study with the AI Ecosystem map story and a desktop and mobile screenshot gallery.
