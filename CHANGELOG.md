@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 · Home and About
+
+- Clarified my role managing the virtual desktop stack and described my AI projects outside work.
+
 ## 2026-12-25 · Contact page
 
 - Added Email and LinkedIn links alongside GitHub and updated the greeting.
